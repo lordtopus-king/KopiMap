@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KopiMap</string>
+    <string name="app_tagline">Temukan kafe terbaik di sekitarmu</string>
+
+    <!-- Auth -->
+    <string name="login_title">Masuk</string>
+    <string name="login_subtitle">Masuk untuk melanjutkan</string>
+    <string name="register_title">Daftar Akun</string>
+    <string name="register_subtitle">Lengkapi data untuk mendaftar</string>
+    <string name="hint_name">Nama Lengkap</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Konfirmasi Password</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="prompt_no_account">Belum punya akun? Daftar</string>
+    <string name="prompt_have_account">Sudah punya akun? Masuk</string>
+    <string name="err_name_empty">Nama lengkap wajib diisi</string>
+    <string name="err_email_empty">Email wajib diisi</string>
+    <string name="err_email_invalid">Format email tidak valid</string>
+    <string name="err_password_empty">Password wajib diisi</string>
+    <string name="err_password_short">Password minimal 6 karakter</string>
+    <string name="err_password_mismatch">Konfirmasi password tidak cocok</string>
+    <string name="auth_mode_cloud">Cloud Sync</string>
+    <string name="auth_mode_local">Penyimpanan Lokal</string>
+
+    <!-- Navigation -->
+    <string name="nav_directory">Direktori</string>
+    <string name="nav_map">Peta</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Cafe List / Directory -->
+    <string name="search_cafe_hint">Cari kafe…</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_coffee_shop">Coffee Shop</string>
+    <string name="filter_roastery">Roastery</string>
+    <string name="filter_coworking">Co-Working</string>
+    <string name="filter_bakery">Bakery &amp; Cafe</string>
+    <string name="filter_dessert">Dessert Cafe</string>
+    <string name="sort_nearest">Terdekat</string>
+    <string name="sort_rating">Rating</string>
+    <string name="sort_latest">Terbaru</string>
+    <string name="btn_add_cafe">Tambah</string>
+    <string name="location_active">GPS Aktif</string>
+    <string name="location_inactive">Aktifkan GPS</string>
+    <string name="location_denied_info">Izin lokasi ditolak</string>
+    <string name="empty_cafe_title">Kafe tidak ditemukan</string>
+    <string name="empty_cafe_subtitle">Coba ubah kata kunci atau filter kategori.</string>
+    <string name="error_retry">Coba Lagi</string>
+    <string name="wifi_available">Wi-Fi</string>
+    <string name="wifi_unavailable">Tanpa Wi-Fi</string>
+    <string name="distance_unknown">-</string>
+
+    <!-- Map Screen -->
+    <string name="map_title">Peta Kafe</string>
+    <string name="map_my_location">Lokasi Saya</string>
+    <string name="map_tap_marker_hint">Pilih pin kafe di peta</string>
+    <string name="map_open_detail">Lihat Detail</string>
+
+    <!-- Cafe Detail -->
+    <string name="detail_title">Detail Kafe</string>
+    <string name="detail_address">Alamat</string>
+    <string name="detail_open_hours">Jam Buka</string>
+    <string name="detail_price_range">Kisaran Harga</string>
+    <string name="detail_coordinates">Koordinat</string>
+    <string name="detail_description">Tentang Kafe</string>
+    <string name="detail_open_maps">Buka di Google Maps</string>
+    <string name="detail_edit">Edit</string>
+    <string name="detail_delete">Hapus</string>
+    <string name="delete_confirm_title">Hapus Kafe?</string>
+    <string name="delete_confirm_message">Yakin ingin menghapus \"%1$s\"?</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="msg_cafe_deleted">Kafe dihapus</string>
+    <string name="msg_no_maps_app">Aplikasi peta tidak ditemukan</string>
+
+    <!-- Cafe Form (Create / Update) -->
+    <string name="form_title_add">Tambah Kafe</string>
+    <string name="form_title_edit">Edit Kafe</string>
+    <string name="hint_cafe_name">Nama Kafe *</string>
+    <string name="hint_cafe_category">Kategori *</string>
+    <string name="hint_cafe_address">Alamat *</string>
+    <string name="hint_cafe_open_hours">Jam Buka (08:00 - 22:00) *</string>
+    <string name="hint_cafe_price">Kisaran Harga *</string>
+    <string name="hint_cafe_rating">Rating (1.0 - 5.0) *</string>
+    <string name="hint_cafe_lat">Latitude *</string>
+    <string name="hint_cafe_lng">Longitude *</string>
+    <string name="hint_cafe_desc">Deskripsi *</string>
+    <string name="label_has_wifi">Tersedia Wi-Fi</string>
+    <string name="btn_use_current_gps">Gunakan Lokasi Saat Ini</string>
+    <string name="btn_pick_photo">Pilih Foto</string>
+    <string name="btn_save_cafe">Simpan</string>
+    <string name="btn_update_cafe">Perbarui</string>
+    <string name="err_field_required">Wajib diisi</string>
+    <string name="err_lat_invalid">Latitude harus -90 sampai 90</string>
+    <string name="err_lng_invalid">Longitude harus -180 sampai 180</string>
+    <string name="err_rating_invalid">Rating harus 1.0 sampai 5.0</string>
+    <string name="msg_cafe_saved">Kafe disimpan</string>
+    <string name="msg_gps_filled">Koordinat lokasi diisi</string>
+    <string name="msg_gps_failed">Gagal mengambil lokasi</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_total_cafes">Total Kafe</string>
+    <string name="profile_storage_mode">Penyimpanan</string>
+    <string name="profile_dark_mode">Mode Gelap</string>
+    <string name="profile_sync_now">Sinkronkan Data</string>
+    <string name="profile_logout">Keluar</string>
+    <string name="logout_confirm_title">Keluar Akun?</string>
+    <string name="logout_confirm_message">Anda akan keluar dari sesi saat ini.</string>
+    <string name="msg_sync_done">Data disinkronkan</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_cafe_photo">Foto kafe</string>
+    <string name="cd_app_logo">Logo KopiMap</string>
+    <string name="cd_location_icon">Ikon lokasi</string>
+    <string name="cd_rating_icon">Ikon rating</string>
+</resources>

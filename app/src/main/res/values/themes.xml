@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KopiMap" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/kopi_primary</item>
+        <item name="colorOnPrimary">@color/kopi_on_primary</item>
+        <item name="colorPrimaryContainer">@color/kopi_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/kopi_on_primary_container</item>
+        <item name="colorSecondary">@color/kopi_secondary</item>
+        <item name="colorOnSecondary">@color/kopi_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/kopi_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/kopi_on_secondary_container</item>
+        <item name="android:colorBackground">@color/kopi_background</item>
+        <item name="colorSurface">@color/kopi_surface</item>
+        <item name="colorSurfaceVariant">@color/kopi_surface_variant</item>
+        <item name="colorOnSurface">@color/kopi_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/kopi_on_surface_variant</item>
+        <item name="colorOutline">@color/kopi_outline</item>
+        <item name="colorError">@color/kopi_error</item>
+        <item name="android:statusBarColor">@color/kopi_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="ShapeAppearance.KopiMap.RoundedCard" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+</resources>
