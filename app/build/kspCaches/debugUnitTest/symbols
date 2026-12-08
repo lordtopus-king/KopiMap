@@ -1,1 +1,0 @@
-{"src\\test\\java\\com\\kopimap\\app\\LocationUtilsTest.kt":["formatDistance_metersAndKilometers:com.kopimap.app.LocationUtilsTest","calculateDistanceKm_jakartaPoints_returnsExpectedRange:com.kopimap.app.LocationUtilsTest","calculateDistanceKm_sameCoordinates_returnsZero:com.kopimap.app.LocationUtilsTest","LocationUtilsTest:com.kopimap.app"]}

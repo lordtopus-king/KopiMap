@@ -3,19 +3,27 @@ package com.kopimap.app.ui.main
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.SearchView
+import androidx.core.content.ContextCompat
+import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
-import com.google.android.material.chip.Chip
+import com.google.android.material.color.MaterialColors
+import com.kopimap.app.KopiMapApplication
 import com.kopimap.app.R
 import com.kopimap.app.databinding.FragmentDirectoryBinding
 import com.kopimap.app.ui.detail.CafeDetailActivity
@@ -29,6 +37,7 @@ class DirectoryFragment : Fragment() {
 
     private val viewModel: CafeViewModel by activityViewModels()
     private lateinit var adapter: CafeAdapter
+    private lateinit var featuredAdapter: FeaturedCafeAdapter
 
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -55,7 +64,8 @@ class DirectoryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        setupRecyclerView()
+        setupGreetingAndQuickBar()
+        setupRecyclerViews()
         setupSearchAndFilters()
         setupLocationBanner()
         setupObservers()
@@ -82,8 +92,28 @@ class DirectoryFragment : Fragment() {
         }
     }
 
-    private fun setupRecyclerView() {
-        adapter = CafeAdapter { item ->
+    private fun setupGreetingAndQuickBar() {
+        val app = requireActivity().application as KopiMapApplication
+        val firstName = app.authRepository.getCurrentUser()?.name
+            ?.trim()
+            ?.substringBefore(" ")
+            ?.ifBlank { getString(R.string.app_name) }
+            ?: getString(R.string.app_name)
+        binding.tvGreeting.text = getString(R.string.greeting_user, firstName)
+
+        binding.btnQuickDirectory.setOnClickListener {
+            binding.nestedScroll.smoothScrollTo(0, binding.tvSectionTitle.top)
+        }
+        binding.btnQuickMap.setOnClickListener {
+            (activity as? MainActivity)?.openMapTab()
+        }
+        binding.btnQuickAdd.setOnClickListener {
+            startActivity(Intent(requireContext(), CafeFormActivity::class.java))
+        }
+    }
+
+    private fun setupRecyclerViews() {
+        val openDetail: (CafeWithDistance) -> Unit = { item ->
             val intent = Intent(requireContext(), CafeDetailActivity::class.java).apply {
                 putExtra(CafeDetailActivity.EXTRA_CAFE_ID, item.cafe.id)
                 item.distanceKm?.let {
@@ -92,7 +122,14 @@ class DirectoryFragment : Fragment() {
             }
             startActivity(intent)
         }
-        binding.rvCafes.layoutManager = LinearLayoutManager(requireContext())
+
+        featuredAdapter = FeaturedCafeAdapter(openDetail)
+        binding.rvFeatured.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.rvFeatured.adapter = featuredAdapter
+
+        adapter = CafeAdapter(openDetail)
+        binding.rvCafes.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvCafes.adapter = adapter
     }
 
@@ -110,10 +147,41 @@ class DirectoryFragment : Fragment() {
             }
         })
 
-        binding.chipGroupCategory.setOnCheckedStateChangeListener { group, checkedIds ->
-            val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
-            val chip = group.findViewById<Chip>(checkedId)
-            viewModel.setCategory(chip?.text?.toString() ?: "Semua")
+        val categoryItems = listOf(
+            Triple(binding.catAll, binding.ivCatAll to binding.tvCatAll, getString(R.string.filter_all)),
+            Triple(binding.catCoffeeShop, binding.ivCatCoffeeShop to binding.tvCatCoffeeShop, getString(R.string.filter_coffee_shop)),
+            Triple(binding.catRoastery, binding.ivCatRoastery to binding.tvCatRoastery, getString(R.string.filter_roastery)),
+            Triple(binding.catCoworking, binding.ivCatCoworking to binding.tvCatCoworking, getString(R.string.filter_coworking)),
+            Triple(binding.catBakery, binding.ivCatBakery to binding.tvCatBakery, getString(R.string.filter_bakery)),
+            Triple(binding.catDessert, binding.ivCatDessert to binding.tvCatDessert, getString(R.string.filter_dessert))
+        )
+
+        fun updateCategorySelection(selectedCategory: String) {
+            val activeIconColor = ContextCompat.getColor(requireContext(), R.color.kopi_on_secondary)
+            val idleIconColor = MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorPrimary)
+            val activeTextColor = MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorSecondary)
+            val idleTextColor = MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorOnSurfaceVariant)
+
+            categoryItems.forEach { (_, views, categoryName) ->
+                val (iv, tv) = views
+                val isSelected = categoryName == selectedCategory
+                iv.setBackgroundResource(
+                    if (isSelected) R.drawable.bg_cat_squircle_active else R.drawable.bg_cat_squircle_idle
+                )
+                ImageViewCompat.setImageTintList(
+                    iv,
+                    ColorStateList.valueOf(if (isSelected) activeIconColor else idleIconColor)
+                )
+                tv.setTextColor(if (isSelected) activeTextColor else idleTextColor)
+                tv.setTypeface(null, if (isSelected) Typeface.BOLD else Typeface.NORMAL)
+            }
+        }
+
+        categoryItems.forEach { (container, _, categoryName) ->
+            container.setOnClickListener {
+                viewModel.setCategory(categoryName)
+                updateCategorySelection(categoryName)
+            }
         }
 
         binding.chipGroupSort.setOnCheckedStateChangeListener { _, checkedIds ->
@@ -136,6 +204,10 @@ class DirectoryFragment : Fragment() {
     }
 
     private fun setupObservers() {
+        viewModel.allCafes.observe(viewLifecycleOwner) { all ->
+            binding.tvQuickTotal.text = getString(R.string.quick_total_value, all.size)
+        }
+
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
             binding.swipeRefresh.isRefreshing = loading
             binding.progressLoading.visibility =
@@ -144,6 +216,12 @@ class DirectoryFragment : Fragment() {
 
         viewModel.filteredCafes.observe(viewLifecycleOwner) { items ->
             adapter.submitList(items)
+            val featured = items.sortedByDescending { it.cafe.rating }.take(4)
+            featuredAdapter.submitList(featured)
+            val showFeatured = featured.isNotEmpty()
+            binding.tvFeaturedHeader.visibility = if (showFeatured) View.VISIBLE else View.GONE
+            binding.rvFeatured.visibility = if (showFeatured) View.VISIBLE else View.GONE
+
             val isEmpty = items.isEmpty() && viewModel.isLoading.value != true
             binding.layoutEmpty.visibility = if (isEmpty) View.VISIBLE else View.GONE
             if (items.isNotEmpty()) {

@@ -43,6 +43,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    fun openMapTab() {
+        binding.bottomNavigation.selectedItemId = R.id.nav_map
+    }
+
     private fun switchFragment(newFragment: Fragment, tag: String) {
         val current = supportFragmentManager.findFragmentByTag(tag)
         if (current != null && current.isVisible) return

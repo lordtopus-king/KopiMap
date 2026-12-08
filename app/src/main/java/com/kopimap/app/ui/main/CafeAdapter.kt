@@ -38,10 +38,13 @@ class CafeAdapter(
             binding.tvCafeName.text = cafe.name
             binding.tvAddress.text = cafe.address
             binding.tvRating.text = String.format(Locale.getDefault(), "%.1f", cafe.rating)
-            binding.tvPriceAndHours.text = "${cafe.priceRange}  •  ${cafe.openHours}"
-            binding.tvWifiBadge.setText(
-                if (cafe.hasWifi) R.string.wifi_available else R.string.wifi_unavailable
-            )
+            binding.tvPriceAndHours.text = cafe.priceRange
+            val wifiLabel = if (cafe.hasWifi) {
+                context.getString(R.string.wifi_available)
+            } else {
+                context.getString(R.string.wifi_unavailable)
+            }
+            binding.tvWifiBadge.text = "• $wifiLabel"
             binding.tvDistance.text = item.distanceKm?.let {
                 LocationUtils.formatDistance(it)
             } ?: context.getString(R.string.distance_unknown)

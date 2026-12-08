@@ -61,8 +61,8 @@ class MapFragment : Fragment() {
         binding.mapView.apply {
             setTileSource(TileSourceFactory.MAPNIK)
             setMultiTouchControls(true)
-            controller.setZoom(12.5)
-            controller.setCenter(GeoPoint(-6.2297, 106.8295))
+            controller.setZoom(7.5)
+            controller.setCenter(GeoPoint(4.85, 97.15))
         }
 
         binding.fabMyLocation.setOnClickListener {

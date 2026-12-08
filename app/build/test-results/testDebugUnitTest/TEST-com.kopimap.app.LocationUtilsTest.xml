@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.kopimap.app.LocationUtilsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T14:31:56.891Z" hostname="LORDTOPUS" time="0.019">
-  <properties/>
-  <testcase name="formatDistance_metersAndKilometers" classname="com.kopimap.app.LocationUtilsTest" time="0.01"/>
-  <testcase name="calculateDistanceKm_sameCoordinates_returnsZero" classname="com.kopimap.app.LocationUtilsTest" time="0.0"/>
-  <testcase name="calculateDistanceKm_jakartaPoints_returnsExpectedRange" classname="com.kopimap.app.LocationUtilsTest" time="0.001"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>
