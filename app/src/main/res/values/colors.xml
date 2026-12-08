@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Core Palette: Deep Espresso + Roasted Terracotta + Warm Alabaster -->
     <color name="kopi_primary">#2C1B12</color>
     <color name="kopi_on_primary">#FAF7F2</color>
     <color name="kopi_primary_container">#EFE5DC</color>
     <color name="kopi_on_primary_container">#2C1B12</color>
 
-    <color name="kopi_secondary">#C4633A</color>
+    <color name="kopi_secondary">#9E441E</color>
     <color name="kopi_on_secondary">#FFFFFF</color>
     <color name="kopi_secondary_container">#FBE8DF</color>
     <color name="kopi_on_secondary_container">#6E2D13</color>
@@ -16,7 +15,8 @@
     <color name="kopi_surface_variant">#EFE8DF</color>
     <color name="kopi_on_surface">#1E1612</color>
     <color name="kopi_on_surface_variant">#6D5F56</color>
-    <color name="kopi_outline">#E4DBD1</color>
+    <color name="kopi_outline">#85776D</color>
+    <color name="kopi_divider">#E4DBD1</color>
 
     <color name="kopi_star">#E5A000</color>
     <color name="kopi_success">#2E7D32</color>

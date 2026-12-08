@@ -15,7 +15,8 @@
     <color name="kopi_surface_variant">#28201C</color>
     <color name="kopi_on_surface">#F5EFEA</color>
     <color name="kopi_on_surface_variant">#B8AAA0</color>
-    <color name="kopi_outline">#352B25</color>
+    <color name="kopi_outline">#7B6D63</color>
+    <color name="kopi_divider">#352B25</color>
 
     <color name="kopi_star">#FFC107</color>
     <color name="kopi_success">#81C784</color>

@@ -11,7 +11,6 @@
         android:layout_height="wrap_content"
         android:paddingBottom="28dp">
 
-        <!-- Curved Espresso Profile Header -->
         <View
             android:id="@+id/viewProfileHero"
             android:layout_width="0dp"
@@ -86,12 +85,12 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="168dp"
             app:cardBackgroundColor="?attr/colorSurface"
-            app:cardCornerRadius="22dp"
-            app:cardElevation="4dp"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:strokeColor="?attr/colorOutline"
+            app:strokeColor="@color/kopi_divider"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -149,12 +148,12 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="14dp"
             app:cardBackgroundColor="?attr/colorSurface"
-            app:cardCornerRadius="22dp"
-            app:cardElevation="2dp"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cardStats"
-            app:strokeColor="?attr/colorOutline"
+            app:strokeColor="@color/kopi_divider"
             app:strokeWidth="1dp">
 
             <LinearLayout

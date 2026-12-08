@@ -1,0 +1,66 @@
+[
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\activity_login.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\fragment_directory.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\fragment_directory.xml"
+    },
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\activity_cafe_detail.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\activity_cafe_detail.xml"
+    },
+    {
+        "merged": "com.kopimap.app-mergeDebugResources-3:/layout/activity_cafe_detail.xml",
+        "source": "com.kopimap.app-main-6:/layout/activity_cafe_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\fragment_profile.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\fragment_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\fragment_map.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\fragment_map.xml"
+    },
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\activity_cafe_form.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\activity_cafe_form.xml"
+    },
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\item_cafe.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\item_cafe.xml"
+    },
+    {
+        "merged": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-mergeDebugResources-3:\\layout\\activity_register.xml",
+        "source": "C:\\Users\\ichsa\\.gradle\\daemon\\9.6.0\\com.kopimap.app-main-6:\\layout\\activity_register.xml"
+    },
+    {
+        "merged": "com.kopimap.app-mergeDebugResources-3:/layout/activity_login.xml",
+        "source": "com.kopimap.app-main-6:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.kopimap.app-mergeDebugResources-3:/layout/activity_register.xml",
+        "source": "com.kopimap.app-main-6:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.kopimap.app-mergeDebugResources-3:/layout/fragment_map.xml",
+        "source": "com.kopimap.app-main-6:/layout/fragment_map.xml"
+    },
+    {
+        "merged": "com.kopimap.app-mergeDebugResources-3:/layout/fragment_directory.xml",
+        "source": "com.kopimap.app-main-6:/layout/fragment_directory.xml"
+    },
+    {
+        "merged": "com.kopimap.app-mergeDebugResources-3:/layout/item_cafe.xml",
+        "source": "com.kopimap.app-main-6:/layout/item_cafe.xml"
+    },
+    {
+        "merged": "com.kopimap.app-mergeDebugResources-3:/layout/fragment_profile.xml",
+        "source": "com.kopimap.app-main-6:/layout/fragment_profile.xml"
+    }
+]

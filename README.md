@@ -1,4 +1,4 @@
-# KopiMap — Aplikasi Direktori & Pencarian Kafe Berbasis Lokasi (LBS)
+# KopiMap: Aplikasi Direktori & Pencarian Kafe Berbasis Lokasi (LBS)
 
 Aplikasi Android untuk mencari, memetakan, dan mengelola direktori kafe berbasis lokasi (Location-Based Service / LBS) menggunakan **Kotlin**, **XML + Material Design 3**, **MVVM (ViewModel + Repository)**, **Room Database (offline cache)**, **Firebase Auth & Cloud Firestore**, serta **GPS + OpenStreetMap (osmdroid)**.
 

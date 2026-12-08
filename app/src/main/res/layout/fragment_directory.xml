@@ -5,7 +5,6 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground">
 
-    <!-- Editorial Header -->
     <TextView
         android:id="@+id/tvHeaderTitle"
         android:layout_width="0dp"
@@ -39,8 +38,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"
+        android:minHeight="48dp"
         app:cardBackgroundColor="?attr/colorSecondaryContainer"
-        app:cardCornerRadius="20dp"
+        app:cardCornerRadius="@dimen/radius_lg"
         app:cardElevation="0dp"
         app:layout_constraintBottom_toBottomOf="@id/tvHeaderSubtitle"
         app:layout_constraintEnd_toEndOf="parent"
@@ -49,10 +49,11 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="7dp">
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
 
             <ImageView
                 android:layout_width="15dp"
@@ -76,7 +77,6 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Sleek Pill Search Bar -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardSearch"
         android:layout_width="0dp"
@@ -84,12 +84,12 @@
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="14dp"
         app:cardBackgroundColor="?attr/colorSurface"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="2dp"
+        app:cardCornerRadius="@dimen/radius_lg"
+        app:cardElevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvHeaderSubtitle"
-        app:strokeColor="?attr/colorOutline"
+        app:strokeColor="@color/kopi_divider"
         app:strokeWidth="1dp">
 
         <androidx.appcompat.widget.SearchView
@@ -101,7 +101,6 @@
             app:queryHint="@string/search_cafe_hint" />
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Category Chips -->
     <HorizontalScrollView
         android:id="@+id/scrollCategories"
         android:layout_width="0dp"
@@ -174,7 +173,6 @@
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <!-- Sort Chips -->
     <HorizontalScrollView
         android:id="@+id/scrollSort"
         android:layout_width="0dp"
@@ -242,18 +240,32 @@
             android:paddingBottom="92dp" />
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-    <!-- Loading State -->
-    <ProgressBar
+    <LinearLayout
         android:id="@+id/progressLoading"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/swipeRefresh"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/swipeRefresh" />
+        app:layout_constraintTop_toTopOf="@id/swipeRefresh">
 
-    <!-- Empty State -->
+        <ProgressBar
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/loading_cafes" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/loading_cafes"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="13sp" />
+    </LinearLayout>
+
     <LinearLayout
         android:id="@+id/layoutEmpty"
         android:layout_width="0dp"
@@ -293,7 +305,6 @@
             android:textSize="13sp" />
     </LinearLayout>
 
-    <!-- Error State -->
     <LinearLayout
         android:id="@+id/layoutError"
         android:layout_width="0dp"

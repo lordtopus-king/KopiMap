@@ -19,7 +19,6 @@
             android:layout_height="wrap_content"
             android:paddingBottom="28dp">
 
-            <!-- Edge-to-Edge Hero Photo -->
             <ImageView
                 android:id="@+id/ivDetailPhoto"
                 android:layout_width="0dp"
@@ -52,7 +51,6 @@
                 app:layout_constraintTop_toTopOf="@id/ivDetailPhoto"
                 app:tint="@color/kopi_overlay_text" />
 
-            <!-- Overlapping Rounded Sheet -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layoutDetailSheet"
                 android:layout_width="0dp"
@@ -138,12 +136,12 @@
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginTop="18dp"
                     app:cardBackgroundColor="?attr/colorSurface"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="@dimen/radius_lg"
+                    app:cardElevation="0dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvDetailDistance"
-                    app:strokeColor="?attr/colorOutline"
+                    app:strokeColor="@color/kopi_divider"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -281,7 +279,6 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
-    <!-- Overlay Transparent Toolbar -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"

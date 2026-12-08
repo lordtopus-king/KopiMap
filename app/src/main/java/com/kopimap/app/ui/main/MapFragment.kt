@@ -106,7 +106,6 @@ class MapFragment : Fragment() {
         val map = binding.mapView
         map.overlays.clear()
 
-        // Marker lokasi pengguna jika GPS aktif
         if (userLoc != null) {
             val userMarker = Marker(map).apply {
                 position = GeoPoint(userLoc.first, userLoc.second)
@@ -117,7 +116,6 @@ class MapFragment : Fragment() {
             map.overlays.add(userMarker)
         }
 
-        // Marker untuk setiap kafe
         cafes.forEach { cafe ->
             val distance = userLoc?.let { (uLat, uLng) ->
                 LocationUtils.calculateDistanceKm(uLat, uLng, cafe.latitude, cafe.longitude)

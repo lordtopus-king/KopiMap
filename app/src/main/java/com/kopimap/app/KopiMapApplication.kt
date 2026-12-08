@@ -23,7 +23,6 @@ class KopiMapApplication : Application() {
         sessionManager = SessionManager(this)
         sessionManager.applySavedTheme()
 
-        // Konfigurasi OpenStreetMap (osmdroid)
         Configuration.getInstance().apply {
             userAgentValue = packageName
         }

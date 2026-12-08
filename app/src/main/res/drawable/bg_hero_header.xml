@@ -6,6 +6,6 @@
         android:endColor="#4A2B1B"
         android:startColor="#24150E" />
     <corners
-        android:bottomLeftRadius="32dp"
-        android:bottomRightRadius="32dp" />
+        android:bottomLeftRadius="@dimen/radius_sheet"
+        android:bottomRightRadius="@dimen/radius_sheet" />
 </shape>

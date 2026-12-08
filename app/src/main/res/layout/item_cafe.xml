@@ -7,16 +7,15 @@
     android:clickable="true"
     android:focusable="true"
     app:cardBackgroundColor="?attr/colorSurface"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="3dp"
-    app:strokeColor="?attr/colorOutline"
+    app:cardCornerRadius="@dimen/radius_lg"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/kopi_divider"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- Hero Cafe Image -->
         <ImageView
             android:id="@+id/ivCafePhoto"
             android:layout_width="0dp"
@@ -48,7 +47,6 @@
             app:layout_constraintTop_toTopOf="@id/ivCafePhoto"
             app:tint="@color/kopi_overlay_text" />
 
-        <!-- Category Overlay Pill (Top Left) -->
         <TextView
             android:id="@+id/tvCategory"
             android:layout_width="wrap_content"
@@ -63,7 +61,6 @@
             app:layout_constraintStart_toStartOf="@id/ivCafePhoto"
             app:layout_constraintTop_toTopOf="@id/ivCafePhoto" />
 
-        <!-- Rating Overlay Pill (Top Right) -->
         <LinearLayout
             android:id="@+id/layoutRatingPill"
             android:layout_width="wrap_content"
@@ -95,7 +92,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Card Content Body -->
         <TextView
             android:id="@+id/tvCafeName"
             android:layout_width="0dp"
@@ -160,7 +156,7 @@
             android:layout_height="1dp"
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="12dp"
-            android:background="?attr/colorOutline"
+            android:background="@color/kopi_divider"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvAddress" />

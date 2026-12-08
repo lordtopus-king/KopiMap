@@ -111,7 +111,9 @@
     <string name="logout_confirm_message">Anda akan keluar dari sesi saat ini.</string>
     <string name="msg_sync_done">Data disinkronkan</string>
 
-    <!-- Content descriptions -->
+    <!-- Content descriptions & loading states -->
+    <string name="loading_cafes">Memuat daftar kafe…</string>
+    <string name="loading_auth">Memproses autentikasi…</string>
     <string name="cd_cafe_photo">Foto kafe</string>
     <string name="cd_app_logo">Logo KopiMap</string>
     <string name="cd_location_icon">Ikon lokasi</string>

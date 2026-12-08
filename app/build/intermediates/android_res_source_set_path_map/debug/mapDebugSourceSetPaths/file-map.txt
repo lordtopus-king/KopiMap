@@ -1,0 +1,9 @@
+com.kopimap.app-pngs-0 C:\Users\ichsa\.gemini\antigravity\scratch\KopiMap\app\build\generated\res\pngs\debug
+com.kopimap.app-res-1 C:\Users\ichsa\.gemini\antigravity\scratch\KopiMap\app\build\generated\res\processDebugGoogleServices
+com.kopimap.app-updated_navigation_xml-2 C:\Users\ichsa\.gemini\antigravity\scratch\KopiMap\app\build\generated\updated_navigation_xml\debug
+com.kopimap.app-packageDebugResources-3 C:\Users\ichsa\.gemini\antigravity\scratch\KopiMap\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.kopimap.app-packageDebugResources-4 C:\Users\ichsa\.gemini\antigravity\scratch\KopiMap\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.kopimap.app-debug-5 C:\Users\ichsa\.gemini\antigravity\scratch\KopiMap\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.kopimap.app-debug-6 C:\Users\ichsa\.gemini\antigravity\scratch\KopiMap\app\src\debug\res
+com.kopimap.app-main-7 C:\Users\ichsa\.gemini\antigravity\scratch\KopiMap\app\src\main\res
+gradleHome-0 C:\Users\ichsa\.gradle

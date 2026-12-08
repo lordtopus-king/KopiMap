@@ -14,7 +14,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Floating Header Pill -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardMapHeader"
         android:layout_width="wrap_content"
@@ -22,11 +21,11 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         app:cardBackgroundColor="?attr/colorSurface"
-        app:cardCornerRadius="24dp"
+        app:cardCornerRadius="@dimen/radius_lg"
         app:cardElevation="4dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:strokeColor="?attr/colorOutline"
+        app:strokeColor="@color/kopi_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -73,12 +72,12 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         app:cardBackgroundColor="?attr/colorSurface"
-        app:cardCornerRadius="22dp"
-        app:cardElevation="8dp"
+        app:cardCornerRadius="@dimen/radius_lg"
+        app:cardElevation="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:strokeColor="?attr/colorOutline"
+        app:strokeColor="@color/kopi_divider"
         app:strokeWidth="1dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
