@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.kopimap.app.KopiMapApplication
 import com.kopimap.app.R
 import com.kopimap.app.databinding.FragmentProfileBinding
@@ -57,7 +58,7 @@ class ProfileFragment : Fragment() {
 
         binding.btnSync.setOnClickListener {
             viewModel.refreshData()
-            Toast.makeText(requireContext(), R.string.msg_sync_done, Toast.LENGTH_SHORT).show()
+            Snackbar.make(binding.root, R.string.msg_sync_done, Snackbar.LENGTH_SHORT).show()
         }
 
         binding.btnLogout.setOnClickListener {

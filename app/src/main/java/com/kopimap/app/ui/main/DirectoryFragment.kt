@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.snackbar.Snackbar
 import com.kopimap.app.KopiMapApplication
 import com.kopimap.app.R
 import com.kopimap.app.databinding.FragmentDirectoryBinding
@@ -48,7 +49,10 @@ class DirectoryFragment : Fragment() {
             fetchCurrentLocation()
         } else {
             binding.tvLocationStatus.setText(R.string.location_inactive)
-            Toast.makeText(requireContext(), R.string.location_denied_info, Toast.LENGTH_LONG).show()
+            Snackbar.make(binding.root, R.string.location_denied_info, Snackbar.LENGTH_LONG)
+                .setAnchorView(binding.fabAddCafe)
+                .setAction(R.string.location_inactive) { requestLocationPermission() }
+                .show()
         }
     }
 
@@ -235,7 +239,10 @@ class DirectoryFragment : Fragment() {
                     binding.tvErrorMessage.text = err
                     binding.layoutError.visibility = View.VISIBLE
                 } else {
-                    Toast.makeText(requireContext(), err, Toast.LENGTH_LONG).show()
+                    Snackbar.make(binding.root, err, Snackbar.LENGTH_LONG)
+                        .setAnchorView(binding.fabAddCafe)
+                        .setAction(R.string.error_retry) { viewModel.refreshData() }
+                        .show()
                 }
                 viewModel.clearError()
             }
