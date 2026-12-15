@@ -79,6 +79,10 @@
     <string name="detail_coordinates">Koordinat</string>
     <string name="detail_description">Tentang Kafe</string>
     <string name="detail_open_maps">Buka di Google Maps</string>
+    <string name="detail_download_photo">Download Foto Kafe</string>
+    <string name="msg_download_started">Mengunduh ke folder Downloads…</string>
+    <string name="msg_download_saved">Berhasil disimpan ke folder Downloads (%1$s)</string>
+    <string name="msg_download_failed">Gagal mengunduh: %1$s</string>
     <string name="detail_edit">Edit</string>
     <string name="detail_delete">Hapus</string>
     <string name="delete_confirm_title">Hapus Kafe?</string>
@@ -119,6 +123,7 @@
     <string name="profile_storage_mode">Penyimpanan</string>
     <string name="profile_dark_mode">Mode Gelap</string>
     <string name="profile_sync_now">Sinkronkan Data</string>
+    <string name="profile_download_csv">Download Data Kafe (CSV)</string>
     <string name="profile_logout">Keluar</string>
     <string name="logout_confirm_title">Keluar Akun?</string>
     <string name="logout_confirm_message">Anda akan keluar dari sesi saat ini.</string>

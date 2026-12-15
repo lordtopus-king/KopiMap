@@ -1,14 +1,18 @@
 package com.kopimap.app.ui.detail
 
+import android.app.DownloadManager
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.kopimap.app.KopiMapApplication
 import com.kopimap.app.R
 import com.kopimap.app.data.local.CafeEntity
@@ -45,6 +49,11 @@ class CafeDetailActivity : AppCompatActivity() {
         binding.btnOpenMaps.setOnClickListener {
             val cafe = currentCafe ?: return@setOnClickListener
             openDirectionsInMaps(cafe)
+        }
+
+        binding.btnDownloadCafe.setOnClickListener {
+            val cafe = currentCafe ?: return@setOnClickListener
+            downloadCafePhoto(cafe)
         }
     }
 
@@ -164,6 +173,37 @@ class CafeDetailActivity : AppCompatActivity() {
             } catch (_: Exception) {
                 Toast.makeText(this, R.string.msg_no_maps_app, Toast.LENGTH_SHORT).show()
             }
+        }
+    }
+
+    private fun downloadCafePhoto(cafe: CafeEntity) {
+        if (cafe.photoUri.startsWith("http://") || cafe.photoUri.startsWith("https://")) {
+            try {
+                val safeName = cafe.name.replace(Regex("[^a-zA-Z0-9_-]"), "_")
+                val request = DownloadManager.Request(Uri.parse(cafe.photoUri))
+                    .setTitle(cafe.name)
+                    .setDescription(getString(R.string.detail_download_photo))
+                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                    .setDestinationInExternalPublicDir(
+                        Environment.DIRECTORY_DOWNLOADS,
+                        "KopiMap_${safeName}.jpg"
+                    )
+                val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                dm.enqueue(request)
+                Snackbar.make(binding.root, R.string.msg_download_started, Snackbar.LENGTH_LONG).show()
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this,
+                    getString(R.string.msg_download_failed, e.localizedMessage ?: "Error"),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        } else {
+            Toast.makeText(
+                this,
+                getString(R.string.msg_download_failed, "Foto kafe belum tersedia secara online"),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
